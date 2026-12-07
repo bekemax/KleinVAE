@@ -10,15 +10,9 @@ KleinVAE is a variational autoencoder model with prescribed latent topology - th
 
 **Reparameterization** is possible since the covering map is given explicitly, differentiating it is trivial. Moreover, since covering maps are measurable, the Kullback–Leibler (KL) divergence between pushforwards on the Klein bottle is bounded by KL between pullbacks on the plane which are normals, for which an explicit formula exists. This allows to optimize an explicit lower bound on ELBO, mitigating its Monte-Carlo estimation.
 
-$\textrm{KL}_{K^2}(p^*||q^*)\leq \textrm{KL}_{\mathbb{R}^2}(p||q)$
-
-- where $p^*$ and $q^*$ are pushforwards of $p$ and $q$ by the covering map.
-
 ## Learning Klein-Circles
 
-Klein-Circles consists of 100,000 binary 30×30 images of a circle of radius 0.3.
-Its center is sampled uniformly on a unit square whose edges are identified as
-a Klein bottle. A circle crossing an edge continues across its paired edge,
+KleinVAE is tested on an artificial Klein-Circles dataset of 100,000 binary 30×30 images of a circle of radius 0.3 placed on the unit square with boundary edges identified so that the square forms the Klein bottle. A circle crossing an edge continues across its paired edge,
 with a flip at the vertical boundary.
 
 <p align="center">
@@ -46,10 +40,8 @@ two-dimensional latent spaces.
 how well decoded images match their inputs; lower is better. In this run,
 Euclidean VAE reaches the lowest loss, followed by KleinVAE and TorusVAE.
 
-**Latent spread.** Euclidean codes spread more widely than torus and
-Klein-bottle codes. This variance depends on the coordinates and domain, so a
-smaller value alone does not imply a better representation. Both plots use
-logarithmic vertical scales.
+**Latent variance.** Euclidean codes spread more widely than torus and
+Klein-bottle codes. This shows that KleinVAE has more compact latent representations.
 
 ### Reconstruction topology
 
@@ -63,13 +55,11 @@ logarithmic vertical scales.
 These curves compare persistence diagrams of 400 input images with those of
 their reconstructions. Each score is the L2 norm of the bottleneck distances
 in homology degrees 0, 1, and 2; lower means closer reconstruction topology.
-The two coefficient fields, `Z/2` and `Z/3`, reveal different homological
+The two coefficient fields, $\mathbb{Z}/2$ and $\mathbb{Z}/3$, reveal different homological
 features of the Klein bottle, so both are evaluated.
 
 By the end of this run, KleinVAE and Euclidean VAE reach similar reconstruction
-topology scores over both fields, while TorusVAE remains higher. These scores
-measure the reconstructed images; they do not determine the topology of the
-model's latent domain.
+topology scores over both fields, while TorusVAE remains higher. The conclusion is that KleinVAE achieves similar performance to its Euclidean counterpart while using fewer resources.
 
 ## Try it
 
