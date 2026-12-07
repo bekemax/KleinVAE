@@ -1,14 +1,18 @@
 # KleinVAE
 
-KleinVAE is a variational autoencoder model with prescribed latent topology - that of the Klein bottle manifold. This is made possible with the technique of **reparameterization via covering** - the variational posteriors are defined as normal distributions on the Euclidean plane $\mathbb{R}^2$, which covers the 2-dimensional torus which in turn doubly covers the Klein bottle with the following map:
+KleinVAE is a variational autoencoder model with prescribed latent topology - that of the Klein bottle manifold. This is made possible with the technique of **reparameterization via covering** - the variational posteriors (VPs) are defined as pushforwards of normal distributions from the Euclidean plane $\mathbb{R}^2$, which covers the 2-dimensional torus which in turn doubly covers the Klein bottle with the following map:
 
 <p align="center">
   <img src="docs/figures/double-cover.svg" width="720" alt="Two-sheeted covering of the Klein bottle by the torus: points x₁ and x₂ map to the same point y; arrows indicate edge identifications.">
 </p>
 
-The torus is a two-sheeted cover of the Klein bottle: `x₁` and `x₂` map to
-the same point `y`. Matching arrows indicate how edges are identified; the
-dashed line divides the torus fundamental domain into two halves.
+**Sampling** is achieved by sampling from the normal on the plane and then mapping the point onto the Klein bottle with the covering map.
+
+**Reparameterization** is possible since the covering map is given explicitly, differentiating it is trivial. Moreover, since covering maps are measurable, the Kullback–Leibler (KL) divergence between pushforwards on the Klein bottle is bounded by KL between pullbacks on the plane which are normals, for which an explicit formula exists. This allows to optimize an explicit lower bound on ELBO, mitigating its Monte-Carlo estimation.
+
+$\textrm{KL}_{K^2}(p^*||q^*)\leq \textrm{KL}_{\mathbb{R}^2}(p||q)$
+
+- where $p^*$ and $q^*$ are pushforwards of $p$ and $q$ by the covering map.
 
 ## Learning Klein-Circles
 
