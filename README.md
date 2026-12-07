@@ -1,13 +1,6 @@
 # KleinVAE
 
-KleinVAE studies how to give a variational autoencoder a prescribed latent
-geometry. It compares a Klein-bottle latent space with a torus and a Euclidean
-plane on the synthetic Klein-Circles image dataset.
-
-The encoder defines a Gaussian on a covering plane. Samples are mapped onto
-the chosen surface before decoding, while the KL term is computed on the plane.
-In the current implementation, invariant decoder features respect the surface’s
-edge identifications.
+KleinVAE is a variational autoencoder model with prescribed latent topology - that of the Klein bottle manifold. This is made possible with the technique of **reparameterization via covering** - the variational posteriors are defined as normal distributions on the Euclidean plane $\mathbb{R}^2$, which covers the 2-dimensional torus which in turn doubly covers the Klein bottle with the following map:
 
 <p align="center">
   <img src="docs/figures/double-cover.svg" width="720" alt="Two-sheeted covering of the Klein bottle by the torus: points x₁ and x₂ map to the same point y; arrows indicate edge identifications.">
