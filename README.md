@@ -1,6 +1,6 @@
 # KleinVAE
 
-KleinVAE is a variational autoencoder model with prescribed latent topology - that of the Klein bottle manifold. This is made possible with the technique of **reparameterization via covering** - the variational posteriors (VPs) are defined as pushforwards of normal distributions from the Euclidean plane $\mathbb{R}^2$, which covers the 2-dimensional torus which in turn doubly covers the Klein bottle with the following map:
+KleinVAE is a **topological variational autoencoder** - a VAE with prescribed latent topology of the Klein bottle manifold. This is made possible with the technique of **reparameterization via covering** - the variational posteriors (VPs) are defined as pushforwards of normal distributions from the Euclidean plane $\mathbb{R}^2$, which covers the 2-dimensional torus which in turn doubly covers the Klein bottle with the following map:
 
 <p align="center">
   <img src="docs/figures/double-cover.svg" width="720" alt="Two-sheeted covering of the Klein bottle by the torus: points x₁ and x₂ map to the same point y; arrows indicate edge identifications.">
